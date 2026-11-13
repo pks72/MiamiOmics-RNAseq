@@ -1,0 +1,22 @@
+# Software for the R steps (DESEQ2_*, EXPORT_IPA_GSEA, ENRICHMENT, REPORT).
+# Used by the conda directive of those processes and to build ghcr.io/pks72/miamiomics-rnaseq.
+name: miamiomics-rnaseq
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.4
+  - r-optparse=1.7.5
+  - r-ggplot2=3.5.1
+  - r-ggrepel=0.9.6
+  - r-jsonlite=1.8.9
+  - r-ashr=2.2_63
+  - bioconductor-deseq2=1.46.0
+  - bioconductor-apeglm=1.28.0
+  - bioconductor-fgsea=1.32.0
+  - bioconductor-clusterprofiler=4.14.0
+  - bioconductor-reactomepa=1.50.0
+  - bioconductor-org.hs.eg.db=3.20.0
+  - bioconductor-org.mm.eg.db=3.20.0
+  - bioconductor-org.rn.eg.db=3.20.0
+  - procps-ng

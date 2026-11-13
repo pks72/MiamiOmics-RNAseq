@@ -1,0 +1,5 @@
+sample,fastq_1,fastq_2,strandedness
+CTRL_1,/path/to/CTRL_1_R1.fastq.gz,/path/to/CTRL_1_R2.fastq.gz,reverse
+CTRL_2,/path/to/CTRL_2_R1.fastq.gz,/path/to/CTRL_2_R2.fastq.gz,reverse
+TREAT_1,/path/to/TREAT_1_R1.fastq.gz,/path/to/TREAT_1_R2.fastq.gz,reverse
+TREAT_2,/path/to/TREAT_2_R1.fastq.gz,/path/to/TREAT_2_R2.fastq.gz,reverse

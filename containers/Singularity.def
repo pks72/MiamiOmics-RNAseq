@@ -1,0 +1,17 @@
+# Apptainer/Singularity build of the same environment (only needed where Docker images cannot be pulled).
+#   apptainer build miamiomics-rnaseq_1.0.0.sif containers/Singularity.def
+Bootstrap: docker
+From: mambaorg/micromamba:1.5.10
+
+%files
+    containers/environment.yml /tmp/environment.yml
+
+%post
+    micromamba install -y -n base -f /tmp/environment.yml
+    micromamba clean -a -y
+
+%environment
+    export PATH=/opt/conda/bin:$PATH
+
+%labels
+    org.opencontainers.image.source https://github.com/pks72/MiamiOmics-RNAseq

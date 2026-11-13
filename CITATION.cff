@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MiamiOmics-RNAseq: a portable Nextflow pipeline for bulk RNA-seq from FASTQ to differential expression and pathway-ready exports"
+authors:
+  - family-names: Singh
+    given-names: Praveen Kumar
+    affiliation: "The Miami Project to Cure Paralysis, University of Miami Miller School of Medicine"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/pks72/MiamiOmics-RNAseq"
+keywords:
+  - nextflow
+  - rna-seq
+  - deseq2
+  - star
+  - featurecounts
+  - gsea
+  - ipa

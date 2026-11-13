@@ -1,0 +1,5 @@
+sample	condition	batch
+CTRL_1	control	b1
+CTRL_2	control	b2
+TREAT_1	treated	b1
+TREAT_2	treated	b2
