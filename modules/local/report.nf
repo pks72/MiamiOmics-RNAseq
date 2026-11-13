@@ -1,7 +1,7 @@
 // Self-contained HTML summary of the downstream analysis.
 process REPORT {
     label 'process_single'
-    container 'ghcr.io/pks72/miamiomics-rnaseq:1.0.0'
+    container 'ghcr.io/pks72/miamiomics-rnaseq:0.9.0'
     conda "${moduleDir}/../../containers/environment.yml"
 
     input:

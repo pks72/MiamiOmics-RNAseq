@@ -1,7 +1,7 @@
 // Fit the DESeq2 model; write normalized counts, VST, PCA and sample-distance outputs.
 process DESEQ2_FIT {
     label 'process_medium'
-    container 'ghcr.io/pks72/miamiomics-rnaseq:1.0.0'
+    container 'ghcr.io/pks72/miamiomics-rnaseq:0.9.0'
     conda "${moduleDir}/../../containers/environment.yml"
 
     input:

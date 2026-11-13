@@ -10,7 +10,7 @@
 ## Full mode
 
 ```bash
-nextflow run pks72/MiamiOmics-RNAseq -r 1.0.0 -profile docker \
+nextflow run pks72/MiamiOmics-RNAseq -r 0.9.0 -profile docker \
     --mode full \
     --input samplesheet.csv \
     --fasta GRCm39.primary_assembly.fa \
@@ -43,7 +43,7 @@ See `assets/samplesheet_example.csv`.
 ## Downstream mode
 
 ```bash
-nextflow run pks72/MiamiOmics-RNAseq -r 1.0.0 -profile docker \
+nextflow run pks72/MiamiOmics-RNAseq -r 0.9.0 -profile docker \
     --mode downstream \
     --counts salmon.merged.gene_counts.tsv \
     --metadata samples.tsv --contrasts contrasts.tsv \

@@ -2,7 +2,7 @@
 process ENRICHMENT {
     tag "${contrast.id}"
     label 'process_low'
-    container 'ghcr.io/pks72/miamiomics-rnaseq:1.0.0'
+    container 'ghcr.io/pks72/miamiomics-rnaseq:0.9.0'
     conda "${moduleDir}/../../containers/environment.yml"
 
     input:

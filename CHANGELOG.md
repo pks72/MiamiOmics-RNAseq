@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions: [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - Unreleased
+## [0.9.0] - Unreleased
 
 ### Added
 - `--mode full`: FastQC, fastp or Trim Galore trimming, STAR index build (or prebuilt index), STAR alignment, samtools sort/index/flagstat, per-sample featureCounts (per-sample strandedness, SE/PE), merged gene counts matrix, MultiQC.

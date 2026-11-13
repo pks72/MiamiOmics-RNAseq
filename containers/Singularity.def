@@ -1,5 +1,5 @@
 # Apptainer/Singularity build of the same environment (only needed where Docker images cannot be pulled).
-#   apptainer build miamiomics-rnaseq_1.0.0.sif containers/Singularity.def
+#   apptainer build miamiomics-rnaseq_0.9.0.sif containers/Singularity.def
 Bootstrap: docker
 From: mambaorg/micromamba:1.5.10
 

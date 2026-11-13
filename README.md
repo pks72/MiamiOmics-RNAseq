@@ -79,7 +79,7 @@ Full details, including how counts columns are matched to samples: [docs/usage.m
 ## Usage on platforms
 
 ```bash
-nextflow run pks72/MiamiOmics-RNAseq -r 1.0.0 -profile pegasus --lsf_project <project> \
+nextflow run pks72/MiamiOmics-RNAseq -r 0.9.0 -profile pegasus --lsf_project <project> \
     --mode full --input samplesheet.csv --fasta genome.fa --gtf genes.gtf \
     --metadata samples.tsv --contrasts contrasts.tsv --design '~ batch + condition' \
     --orgdb org.Hs.eg.db --outdir results
@@ -136,10 +136,10 @@ All parameters: [docs/usage.md](docs/usage.md#all-parameters) or `nextflow run p
 
 ## Reproducibility
 
-- **Containers for every step.** Tool processes use pinned BioContainers images (FastQC 0.12.1, fastp 0.23.4, Trim Galore 0.6.10, STAR 2.7.11b, samtools 1.21, Subread 2.0.6, MultiQC 1.25.1); R steps use `ghcr.io/pks72/miamiomics-rnaseq:1.0.0`, built from [`containers/Dockerfile`](containers/Dockerfile) with versions pinned in [`containers/environment.yml`](containers/environment.yml) (R 4.4, Bioconductor 3.20). Every process also has a matching `conda` directive.
+- **Containers for every step.** Tool processes use pinned BioContainers images (FastQC 0.12.1, fastp 0.23.4, Trim Galore 0.6.10, STAR 2.7.11b, samtools 1.21, Subread 2.0.6, MultiQC 1.25.1); R steps use `ghcr.io/pks72/miamiomics-rnaseq:0.9.0`, built from [`containers/Dockerfile`](containers/Dockerfile) with versions pinned in [`containers/environment.yml`](containers/environment.yml) (R 4.4, Bioconductor 3.20). Every process also has a matching `conda` directive.
 - **Version capture.** Each process writes `versions.yml`; they are merged into `pipeline_info/software_versions.yml` and printed in the HTML report, with an R `sessionInfo()` of the model fit.
 - **Deterministic outputs.** Fixed random seed (`--seed`) for fgsea; counts matrix columns are sorted by sample name regardless of task completion order.
-- **Pinned runs.** Use `-r 1.0.0` to run a tagged release; Nextflow execution reports and traces are written to `pipeline_info/`.
+- **Pinned runs.** Use `-r 0.9.0` to run a tagged release; Nextflow execution reports and traces are written to `pipeline_info/`.
 - **Continuous integration.** `.github/workflows/ci.yml` runs stub tests of both modes and the `test` and `test_full` profiles with Docker on every push.
 
 ## Publications using this pipeline

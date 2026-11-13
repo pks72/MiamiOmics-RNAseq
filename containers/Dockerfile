@@ -1,7 +1,7 @@
 # Image for the R steps of MiamiOmics-RNAseq.
-#   docker build -t ghcr.io/pks72/miamiomics-rnaseq:1.0.0 -f containers/Dockerfile containers/
-#   docker push ghcr.io/pks72/miamiomics-rnaseq:1.0.0
-# Singularity/Apptainer users pull it directly: apptainer pull docker://ghcr.io/pks72/miamiomics-rnaseq:1.0.0
+#   docker build -t ghcr.io/pks72/miamiomics-rnaseq:0.9.0 -f containers/Dockerfile containers/
+#   docker push ghcr.io/pks72/miamiomics-rnaseq:0.9.0
+# Singularity/Apptainer users pull it directly: apptainer pull docker://ghcr.io/pks72/miamiomics-rnaseq:0.9.0
 FROM mambaorg/micromamba:1.5.10
 
 LABEL org.opencontainers.image.source="https://github.com/pks72/MiamiOmics-RNAseq" \
