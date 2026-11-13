@@ -29,7 +29,7 @@ jobs:
       - name: Python helper tests
         run: python3 -m unittest discover -s tests/unit -p 'test_*.py' -v
       - uses: r-lib/actions/setup-r@v2
-        with: { r-version: '4.4' }
+        with: { r-version: '4.4', use-public-rspm: true }
       - name: R helper tests
         run: |
           Rscript -e 'install.packages(c("testthat", "optparse"), repos = "https://cloud.r-project.org")'
@@ -39,6 +39,9 @@ jobs:
     name: Test profile (Docker, ${{ matrix.profile }})
     runs-on: ubuntu-latest
     needs: stub
+    # Runs only on manual dispatch until the container images are published to ghcr.io/pks72.
+    # After pushing the images, delete this line to run on every push.
+    if: github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
