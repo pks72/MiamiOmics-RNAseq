@@ -32,7 +32,7 @@ jobs:
         with: { r-version: '4.4', use-public-rspm: true }
       - name: R helper tests
         run: |
-          Rscript -e 'install.packages(c("testthat", "optparse"), repos = "https://cloud.r-project.org")'
+          Rscript -e 'install.packages(c("testthat", "optparse"))'
           Rscript -e 'testthat::test_file("tests/unit/test_rnaseq_utils.R", stop_on_failure = TRUE)'
 
   test:
