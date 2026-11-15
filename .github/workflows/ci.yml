@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   stub:
     name: Workflow structure (stub run, ${{ matrix.profile }})
@@ -39,15 +43,18 @@ jobs:
     name: Test profile (Docker, ${{ matrix.profile }})
     runs-on: ubuntu-latest
     needs: stub
-    # Runs only on manual dispatch until the container images are published to ghcr.io/pks72.
-    # After pushing the images, delete this line to run on every push.
-    if: github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
         profile: [test, test_full]
     steps:
       - uses: actions/checkout@v4
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
       - uses: nf-core/setup-nextflow@v2
