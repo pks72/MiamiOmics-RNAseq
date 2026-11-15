@@ -140,7 +140,7 @@ All parameters: [docs/usage.md](docs/usage.md#all-parameters) or `nextflow run p
 - **Version capture.** Each process writes `versions.yml`; they are merged into `pipeline_info/software_versions.yml` and printed in the HTML report, with an R `sessionInfo()` of the model fit.
 - **Deterministic outputs.** Fixed random seed (`--seed`) for fgsea; counts matrix columns are sorted by sample name regardless of task completion order.
 - **Pinned runs.** Use `-r 0.9.0` to run a tagged release; Nextflow execution reports and traces are written to `pipeline_info/`.
-- **Continuous integration.** `.github/workflows/ci.yml` runs stub tests of both modes and the unit tests on every push; the `test` and `test_full` profiles with Docker run on manual dispatch until the `ghcr.io/pks72/miamiomics-rnaseq` image is published.
+- **Continuous integration.** `.github/workflows/ci.yml` runs stub tests of both modes and the unit tests on every push; the `test` and `test_full` profiles also run with Docker on every push, using the published `ghcr.io/pks72/miamiomics-rnaseq:0.9.0` image (built by `.github/workflows/containers.yml`).
 
 ## Publications using this pipeline
 
