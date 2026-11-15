@@ -35,7 +35,8 @@ parsed <- parse_counts(read_table_auto(opts$counts))
 counts <- parsed$counts
 log_msg("Counts: ", nrow(counts), " genes x ", ncol(counts), " samples (format: ", parsed$format, ")")
 
-meta <- read_table_auto(opts$metadata)
+# Read sample IDs as text so IDs such as "001" keep their leading zeros and match the counts header.
+meta <- read_table_auto(opts$metadata, colClasses = stats::setNames("character", opts$sample_col))
 if (!opts$sample_col %in% names(meta)) die("metadata has no column '", opts$sample_col, "' (columns: ", paste(names(meta), collapse = ", "), ")")
 meta[[opts$sample_col]] <- as.character(meta[[opts$sample_col]])
 if (anyDuplicated(meta[[opts$sample_col]])) die("duplicate sample IDs in metadata")
@@ -65,12 +66,15 @@ for (i in seq_len(nrow(contrasts))) {
   cr <- contrasts[i, ]
   if (!cr$variable %in% design_vars) die("contrast '", cr$id, "': variable '", cr$variable, "' is not in the design ", opts$design)
   if (!is.factor(meta[[cr$variable]])) die("contrast '", cr$id, "': variable '", cr$variable, "' must be categorical")
+  if (identical(as.character(cr$target), as.character(cr$reference))) die("contrast '", cr$id, "': target and reference are the same level")
   bad <- setdiff(c(cr$target, cr$reference), levels(meta[[cr$variable]]))
   if (length(bad)) die("contrast '", cr$id, "': level(s) not found in '", cr$variable, "': ", paste(bad, collapse = ", "))
 }
 
 mm <- stats::model.matrix(design, data = meta)
 if (qr(mm)$rank < ncol(mm)) die("design ", opts$design, " is not full rank for these samples (confounded or empty factor combinations)")
+if (nrow(mm) <= ncol(mm)) die("design ", opts$design, " has ", ncol(mm), " coefficients for ", nrow(mm),
+                              " samples: no residual degrees of freedom to estimate dispersion (biological replicates are required)")
 
 # ---- Gene annotation (symbols) --------------------------------------------------
 ann <- parsed$annotation

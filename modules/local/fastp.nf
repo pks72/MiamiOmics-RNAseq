@@ -6,7 +6,7 @@ process FASTP {
     conda 'bioconda::fastp=0.23.4'
 
     input:
-    tuple val(meta), path(reads)
+    tuple val(meta), path(reads, stageAs: 'raw/*')
 
     output:
     tuple val(meta), path('*.trimmed.fastq.gz'), emit: reads
@@ -16,10 +16,16 @@ process FASTP {
 
     script:
     def prefix = meta.id
+    def fq = [reads].flatten()   // list even for one file (single-end)
+    // MultiQC names fastp samples after the input files, so link them to <sample>[_1|_2].fastq.gz first.
+    def link = meta.single_end ?
+        "ln -s ${fq[0]} ${prefix}.fastq.gz" :
+        "ln -s ${fq[0]} ${prefix}_1.fastq.gz && ln -s ${fq[1]} ${prefix}_2.fastq.gz"
     def io = meta.single_end ?
-        "-i ${reads[0]} -o ${prefix}.trimmed.fastq.gz" :
-        "-i ${reads[0]} -I ${reads[1]} -o ${prefix}_1.trimmed.fastq.gz -O ${prefix}_2.trimmed.fastq.gz --detect_adapter_for_pe"
+        "-i ${prefix}.fastq.gz -o ${prefix}.trimmed.fastq.gz" :
+        "-i ${prefix}_1.fastq.gz -I ${prefix}_2.fastq.gz -o ${prefix}_1.trimmed.fastq.gz -O ${prefix}_2.trimmed.fastq.gz --detect_adapter_for_pe"
     """
+    ${link}
     fastp ${io} \\
         --thread ${task.cpus} \\
         --json ${prefix}.fastp.json \\

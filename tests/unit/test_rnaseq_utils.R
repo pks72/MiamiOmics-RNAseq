@@ -43,3 +43,10 @@ test_that("rank score is signed -log10 p and handles p = 0", {
 test_that("Ensembl version suffixes are stripped", {
   expect_equal(strip_version(c("ENSG000001.5", "ENSMUSG0001.12", "YAL001C")), c("ENSG000001", "ENSMUSG0001", "YAL001C"))
 })
+
+test_that("read_table_auto passes colClasses so sample IDs keep leading zeros", {
+  f <- tempfile(fileext = ".tsv")
+  writeLines(c("sample\tcondition", "001\tA", "002\tB"), f)
+  expect_equal(read_table_auto(f, colClasses = c(sample = "character"))$sample, c("001", "002"))
+  expect_equal(read_table_auto(f)$sample, c(1L, 2L))
+})

@@ -24,7 +24,11 @@ full_terms <- attr(stats::terms(design(dds)), "term.labels")
 extra <- setdiff(attr(stats::terms(reduced), "term.labels"), full_terms)
 if (length(extra)) die("reduced formula has terms not in the full design: ", paste(extra, collapse = ", "))
 
-dds_lrt <- DESeq(dds, test = "LRT", reduced = reduced, quiet = TRUE)
+dds_lrt <- tryCatch(DESeq(dds, test = "LRT", reduced = reduced, quiet = TRUE), error = function(e) {
+  # Same fallback as deseq2_fit.R: keep the size factors and gene-wise dispersions already in the model.
+  log_msg("DESeq(test = 'LRT') failed (", conditionMessage(e), "); reusing the fitted dispersions")
+  nbinomLRT(dds, reduced = reduced, quiet = TRUE)
+})
 res <- results(dds_lrt, alpha = opts$alpha)
 out <- data.frame(gene_id = rownames(res), gene_name = mcols(dds)$gene_name[match(rownames(res), rownames(dds))],
                   baseMean = res$baseMean, LRT_stat = res$stat, pvalue = res$pvalue, padj = res$padj)

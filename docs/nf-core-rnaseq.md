@@ -67,15 +67,15 @@ per sample (named after the `sample` column of its samplesheet):
 
 | nf-core/rnaseq output | Use as `--counts`? |
 |---|---|
-| `star_salmon/salmon.merged.gene_counts.tsv` | yes (recommended; estimated counts are rounded) |
-| `star_salmon/salmon.merged.gene_counts_length_scaled.tsv` | yes (length-scaled counts, also suitable for DESeq2) |
+| `star_salmon/salmon.merged.gene_counts_length_scaled.tsv` | yes (recommended; length-scaled counts, rounded) |
+| `star_salmon/salmon.merged.gene_counts.tsv` | yes (estimated counts, rounded; no transcript-length correction) |
 | `star_rsem/rsem.merged.gene_counts.tsv` | yes (`transcript_id(s)` column is ignored) |
 | `*.merged.gene_tpm.tsv` | no — TPM are not counts |
 
 ```bash
 nextflow run MiamiOmics-RNAseq -profile pegasus --lsf_project <your_project> \
     --mode downstream \
-    --counts nfcore_rnaseq/star_salmon/salmon.merged.gene_counts.tsv \
+    --counts nfcore_rnaseq/star_salmon/salmon.merged.gene_counts_length_scaled.tsv \
     --metadata samples.tsv \
     --contrasts contrasts.tsv \
     --design '~ batch + condition' \
@@ -87,6 +87,9 @@ nextflow run MiamiOmics-RNAseq -profile pegasus --lsf_project <your_project> \
   `--design` (see [usage.md](usage.md)).
 - Gene symbols come from the `gene_name` column, so IPA files and `.rnk` files are symbol-based without
   extra annotation.
-- Using `star_salmon` counts directly with `DESeqDataSetFromMatrix` ignores Salmon's transcript-length
-  offsets; for most designs this is a negligible difference, and the length-scaled matrix is available when
-  it matters. Importing `tximport` objects is out of scope for this pipeline.
+- Salmon estimated counts are not integers; this pipeline rounds them (and logs how many values were
+  rounded) before `DESeqDataSetFromMatrix`. Without `tximport` length offsets, the tximport authors
+  recommend the length-scaled matrix (`countsFromAbundance = "lengthScaledTPM"`, which nf-core/rnaseq writes
+  as `salmon.merged.gene_counts_length_scaled.tsv`): it corrects for changes in average transcript length
+  between samples. The plain `gene_counts.tsv` ignores that correction, which matters mainly when isoform
+  usage differs between conditions. Importing `tximport` objects with offsets is out of scope for this pipeline.

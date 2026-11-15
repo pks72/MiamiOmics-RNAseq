@@ -84,6 +84,10 @@ def parseSampleRow(row) {
     if (row.sample =~ /\s/) error "Sample names must not contain spaces: '${row.sample}'"
     def strand = row.strandedness ?: params.strandedness
     if (!(strand in ['unstranded', 'forward', 'reverse'])) error "Sample ${row.sample}: strandedness must be unstranded, forward or reverse (got '${strand}')"
+    // STAR (--readFilesCommand gunzip -c) and Trim Galore expect gzip-compressed FASTQ.
+    [row.fastq_1, row.fastq_2].findAll { it }.each {
+        if (!(it ==~ /.*\.(fastq|fq)\.gz$/)) error "Sample ${row.sample}: FASTQ files must be gzip-compressed (.fastq.gz or .fq.gz): ${it}"
+    }
     def meta  = [ id: row.sample, single_end: !row.fastq_2, strandedness: strand ]
     def reads = [ file(row.fastq_1, checkIfExists: true) ]
     if (row.fastq_2) reads << file(row.fastq_2, checkIfExists: true)

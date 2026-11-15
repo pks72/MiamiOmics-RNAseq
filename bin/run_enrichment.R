@@ -62,8 +62,8 @@ if (is_unset(opts$gmt)) {
   keep <- is.finite(score) & !is.na(res[[id_col]])
   st <- score[keep]; names(st) <- res[[id_col]][keep]
   st <- st[order(abs(st), decreasing = TRUE)]; st <- st[!duplicated(names(st))]
-  set.seed(opts$seed)
-  fg <- suppressWarnings(fgsea::fgsea(pathways = sets, stats = st, minSize = opts$min_size, maxSize = opts$max_size))
+  set.seed(opts$seed)  # with nproc = 1 the result depends only on the seed
+  fg <- suppressWarnings(fgsea::fgsea(pathways = sets, stats = st, minSize = opts$min_size, maxSize = opts$max_size, nproc = 1))
   fg <- fg[order(fg$padj, -abs(fg$NES)), ]
   write_tsv(collapse_list_cols(fg), paste0(prefix, ".fgsea.tsv"))
   record("fgsea", "ok", nrow(fg), sum(fg$padj < opts$alpha, na.rm = TRUE), paste0("ids: ", id_col, ", ", length(st), " ranked genes"))

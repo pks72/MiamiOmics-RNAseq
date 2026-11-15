@@ -29,6 +29,7 @@ TREAT_1,/data/TREAT_1_R1.fastq.gz,,reverse
 
 - `sample`: unique, no spaces. It becomes the column name in the counts matrix and must match `--metadata`.
 - `fastq_2`: leave empty for single-end reads. Paired- and single-end samples can be mixed.
+- FASTQ files must be gzip-compressed (`.fastq.gz` or `.fq.gz`); other files are rejected when the samplesheet is read.
 - `strandedness`: `unstranded`, `forward` or `reverse` (featureCounts `-s 0/1/2`). Optional; defaults to `--strandedness`. Most Illumina TruSeq stranded / dUTP libraries are `reverse`. If unsure, run nf-core/rnaseq once with `strandedness auto` and read its inferred strandedness, or compare the featureCounts assignment rates of `-s 1` and `-s 2`.
 - Technical replicates (one sample sequenced on several lanes) must be concatenated first; duplicated sample names are rejected.
 
@@ -45,7 +46,7 @@ See `assets/samplesheet_example.csv`.
 ```bash
 nextflow run pks72/MiamiOmics-RNAseq -r 0.9.0 -profile docker \
     --mode downstream \
-    --counts salmon.merged.gene_counts.tsv \
+    --counts salmon.merged.gene_counts_length_scaled.tsv \
     --metadata samples.tsv --contrasts contrasts.tsv \
     --design '~ batch + condition' --lrt true --lrt_reduced '~ batch' \
     --orgdb org.Hs.eg.db --gmt h.all.v2024.1.Hs.symbols.gmt \
@@ -59,7 +60,7 @@ Recognised automatically:
 | Source | File | Notes |
 |---|---|---|
 | This pipeline | `counts/gene_counts.tsv` | `gene_id`, `gene_name`, samples |
-| nf-core/rnaseq (salmon) | `star_salmon/salmon.merged.gene_counts.tsv` (or `_length_scaled.tsv`) | estimated counts are rounded |
+| nf-core/rnaseq (salmon) | `star_salmon/salmon.merged.gene_counts_length_scaled.tsv` (or `gene_counts.tsv`) | estimated counts are rounded; see [nf-core-rnaseq.md](nf-core-rnaseq.md) |
 | nf-core/rnaseq (RSEM) | `star_rsem/rsem.merged.gene_counts.tsv` | the `transcript_id(s)` column is ignored |
 | featureCounts | raw multi-sample output | annotation columns dropped; BAM paths reduced to sample names |
 | Anything else | first column = gene ID, one numeric column per sample | an optional `gene_name`/`gene_symbol` column is used for symbols |

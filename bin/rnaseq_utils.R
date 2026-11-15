@@ -14,11 +14,12 @@ die <- function(...) {
 is_unset <- function(x) is.null(x) || length(x) == 0 || is.na(x) || x %in% c("", "null", "NULL", "none", "false")
 
 # Read a delimited table; separator from extension (.csv -> comma, otherwise tab).
-read_table_auto <- function(path) {
+# Extra arguments (e.g. colClasses) are passed to read.delim.
+read_table_auto <- function(path, ...) {
   if (!file.exists(path)) die("file not found: ", path)
   sep <- if (grepl("\\.csv(\\.gz)?$", path, ignore.case = TRUE)) "," else "\t"
   utils::read.delim(path, sep = sep, check.names = FALSE, comment.char = "#", quote = "\"",
-                    stringsAsFactors = FALSE, na.strings = c("NA", ""))
+                    stringsAsFactors = FALSE, na.strings = c("NA", ""), ...)
 }
 
 write_tsv <- function(df, path) {
